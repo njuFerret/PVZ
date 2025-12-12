@@ -2,21 +2,15 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QGraphicsScene>
-#include <QGraphicsView>
-#include <QSound>
-#include <QTimer>
-#include "shop.h"
-#include "card.h"
-#include "shovel.h"
-#include "button.h"
-#include "map.h"
-#include "mower.h"
-#include "basiczombie.h"
-#include "conezombie.h"
-#include "bucketzombie.h"
-#include "screenzombie.h"
-#include "footballzombie.h"
+
+#if QT_VERSION < 0x060000
+class QSound;
+#else
+class QSoundEffect;
+#endif
+class QTimer;
+class QGraphicsScene;
+class QGraphicsView;
 
 class MainWindow : public QMainWindow
 {
@@ -27,7 +21,11 @@ public:
     void addZombie();
     void check();
 private:
+#if QT_VERSION < 0x060000
     QSound *sound;
+#else
+    QSoundEffect *sound;
+#endif
     QTimer *timer;
     QGraphicsScene *scene;
     QGraphicsView *view;

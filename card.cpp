@@ -29,7 +29,7 @@ void Card::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
     QFont font;
     font.setPointSizeF(15);
     painter->setFont(font);
-    painter->drawText(-30, 60, QString().sprintf("%3d", cost[map[text]]));
+    painter->drawText(-30, 60, QString().asprintf("%3d", cost[map[text]]));
     if (counter < cool[map[text]])
     {
         QBrush brush(QColor(0, 0, 0, 200));

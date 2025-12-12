@@ -1,6 +1,6 @@
 #include "button.h"
 
-Button::Button(QSound *s, QTimer *t)
+Button::Button(Sound *s, QTimer *t)
 {
     sound = s;
     timer = t;

@@ -34,7 +34,7 @@ void Pea::advance(int phase)
     QList<QGraphicsItem *> items = collidingItems();
     if (!items.isEmpty())
     {
-        Zombie *zombie = qgraphicsitem_cast<Zombie *>(items[qrand() % items.size()]);
+        Zombie *zombie = qgraphicsitem_cast<Zombie *>(items[rand() % items.size()]);
         zombie->hp -= atk;
         if (snow && zombie->speed > 0.55)
             zombie->speed /= 2;

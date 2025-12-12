@@ -5,7 +5,7 @@ BasicZombie::BasicZombie()
     hp = 270;
     atk = 100 * 33 / 1000;
     speed = 80.0 * 33 / 1000 / 4.7;
-    if (qrand() % 2)
+    if (rand() % 2)
         setMovie(":/images/ZombieWalk1.gif");
     else
         setMovie(":/images/ZombieWalk2.gif");
@@ -43,7 +43,7 @@ void BasicZombie::advance(int phase)
     if (state)
     {
         state = 0;
-        if (qrand() % 2)
+        if (rand() % 2)
             setMovie(":/images/ZombieWalk1.gif");
         else
             setMovie(":/images/ZombieWalk2.gif");

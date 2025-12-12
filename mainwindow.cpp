@@ -1,11 +1,37 @@
+#include <QTimer>
+#include <QGraphicsScene>
+#include <QGraphicsView>
+#if QT_VERSION < 0x060000
+#include <QSound>
+#else
+#include <QSoundEffect>
+#endif
 #include "mainwindow.h"
+#include "shop.h"
+#include "card.h"
+#include "shovel.h"
+#include "button.h"
+#include "map.h"
+#include "mower.h"
+#include "basiczombie.h"
+#include "conezombie.h"
+#include "bucketzombie.h"
+#include "screenzombie.h"
+#include "footballzombie.h"
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
-    qsrand(uint(QTime(0,0,0).secsTo(QTime::currentTime())));
-    sound = new QSound("Grazy Dave.wav");
+    srand(uint(QTime(0,0,0).secsTo(QTime::currentTime())));
+#if QT_VERSION < 0x060000
+    sound = new QSound("Grazy Dave.wav",this);
     sound->setLoops(QSound::Infinite);
-    timer = new QTimer;
+#else
+    sound = new QSoundEffect(this);
+    sound->setLoopCount(QSoundEffect::Infinite);
+    sound->setSource(QUrl::fromLocalFile("Grazy Dave.wav"));
+    //effect.play();
+#endif
+    timer = new QTimer(this);
     scene = new QGraphicsScene(this);
     scene->setSceneRect(150, 0, 900, 600);
     scene->setItemIndexMethod(QGraphicsScene::NoIndex);
@@ -43,10 +69,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 
 MainWindow::~MainWindow()
 {
-    delete sound;
-    delete timer;
-    delete scene;
-    delete view;
+    //delete sound;
+    //delete timer;
+    //delete scene;
+    //delete view;
 }
 
 void MainWindow::addZombie()
@@ -64,9 +90,9 @@ void MainWindow::addZombie()
             high *= 2;
         }
         counter = 0;
-        time = qrand() % (2 * maxtime / 3) + maxtime / 3;
-        int type = qrand() % 100;
-        int i = qrand() % 5;
+        time = rand() % (2 * maxtime / 3) + maxtime / 3;
+        int type = rand() % 100;
+        int i = rand() % 5;
         Zombie *zombie;
         if (type < 40)
             zombie = new BasicZombie;

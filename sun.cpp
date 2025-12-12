@@ -3,7 +3,7 @@
 
 Sun::Sun()
 {
-    dest = QPointF(290 + qrand() % (82 * 7), 130 + qrand() % (98 * 5));
+    dest = QPointF(290 + rand() % (82 * 7), 130 + rand() % (98 * 5));
     setPos(QPointF(dest.x(), 70));
     speed = 60.0 * 50 / 1000;
     counter = 0;
@@ -15,7 +15,7 @@ Sun::Sun()
 
 Sun::Sun(QPointF pos)
 {
-    dest = QPointF(pos.x() + qrand() % 30 - 15, pos.y() + qrand() % 30 + 15);
+    dest = QPointF(pos.x() + rand() % 30 - 15, pos.y() + rand() % 30 + 15);
     setPos(QPointF(dest.x(), pos.y()));
     speed = 60 * 50 / 1000;
     counter = 0;
