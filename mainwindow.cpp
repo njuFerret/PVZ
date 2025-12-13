@@ -74,6 +74,12 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
   sound->play();
   timer->start(1000 / 30);        //  1秒30帧，msec = 1秒/30帧 = 1000ms/30 = 33 ms/frame,
   view->show();
+
+  connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
+    if ((state == Qt::ApplicationInactive) & (timer->isActive())) {
+      simulateSceneClick(scene, QPoint(970, 20));
+    }
+  });
 }
 
 MainWindow::~MainWindow() {
@@ -134,4 +140,20 @@ void MainWindow::check() {
         return;
       }
   }
+}
+
+void MainWindow::simulateSceneClick(QGraphicsScene *scene, const QPointF &scenePos) {
+
+  QGraphicsSceneMouseEvent press(QEvent::GraphicsSceneMousePress);
+  press.setScenePos(scenePos);
+  press.setButton(Qt::LeftButton);
+  press.setButtons(Qt::LeftButton);
+
+  QGraphicsSceneMouseEvent release(QEvent::GraphicsSceneMouseRelease);
+  release.setScenePos(scenePos);
+  release.setButton(Qt::LeftButton);
+  release.setButtons(Qt::LeftButton);
+
+  QApplication::sendEvent(scene, &press);
+  QApplication::sendEvent(scene, &release);
 }

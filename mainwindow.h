@@ -20,6 +20,9 @@ public:
   void addZombie();
   void check();
 
+protected:
+  void simulateSceneClick(QGraphicsScene *scene, const QPointF &scenePos);
+
 private:
 #if QT_VERSION < 0x060000
   QSound *sound;

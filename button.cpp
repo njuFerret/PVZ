@@ -23,7 +23,8 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 void Button::mousePressEvent(QGraphicsSceneMouseEvent *event) {
   if (event->button() == Qt::LeftButton) {
     if (timer->isActive()) {
-      sound->stop();
+      // sound->stop();
+      sound->pause();
       timer->stop();
     } else {
       sound->play();
