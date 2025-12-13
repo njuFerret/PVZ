@@ -2,13 +2,11 @@
 #define BUCKETZOMBIE_H
 
 #include "zombie.h"
-#include "plant.h"
 
-class BucketZombie : public Zombie
-{
+class BucketZombie : public Zombie {
 public:
-    BucketZombie();
-    void advance(int phase) override;
+  BucketZombie();
+  void advance(int phase) override;
 };
 
-#endif // BUCKETZOMBIE_H
+#endif        // BUCKETZOMBIE_H

@@ -2,13 +2,11 @@
 #define SUNFLOWER_H
 
 #include "plant.h"
-#include "sun.h"
 
-class SunFlower : public Plant
-{
+class SunFlower : public Plant {
 public:
-    SunFlower();
-    void advance(int phase) override;
+  SunFlower();
+  void advance(int phase) override;
 };
 
-#endif // SUNFLOWER_H
+#endif        // SUNFLOWER_H

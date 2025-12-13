@@ -11,20 +11,20 @@ typedef QSoundEffect Sound;
 #endif
 #include "other.h"
 
-class Button : public Other
-{
+class Button : public Other {
 public:
 #if QT_VERSION < 0x060000
-    Button(Sound *s, QTimer *t);
+  Button(Sound *s, QTimer *t);
 #else
-    Button(QSoundEffect *s, QTimer *t);
+  Button(Sound *s, QTimer *t);
 #endif
-    QRectF boundingRect() const override;
-    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
-    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+  QRectF boundingRect() const override;
+  void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+  void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+
 private:
-    Sound *sound;
-    QTimer *timer;
+  Sound *sound;
+  QTimer *timer;
 };
 
-#endif // BUTTON_H
+#endif        // BUTTON_H

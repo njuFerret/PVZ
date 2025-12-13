@@ -2,13 +2,11 @@
 #define SCREENZOMBIE_H
 
 #include "zombie.h"
-#include "plant.h"
 
-class ScreenZombie : public Zombie
-{
+class ScreenZombie : public Zombie {
 public:
-    ScreenZombie();
-    void advance(int phase) override;
+  ScreenZombie();
+  void advance(int phase) override;
 };
 
-#endif // SCREENZOMBIE_H
+#endif        // SCREENZOMBIE_H

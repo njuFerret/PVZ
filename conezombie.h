@@ -2,13 +2,11 @@
 #define CONEZOMBIE_H
 
 #include "zombie.h"
-#include "plant.h"
 
-class ConeZombie : public Zombie
-{
+class ConeZombie : public Zombie {
 public:
-    ConeZombie();
-    void advance(int phase) override;
+  ConeZombie();
+  void advance(int phase) override;
 };
 
-#endif // CONEZOMBIE_H
+#endif        // CONEZOMBIE_H
