@@ -6,29 +6,30 @@
 #if QT_VERSION < 0x060000
 class QSound;
 #else
-class QSoundEffect;
+class QMediaPlayer;
 #endif
 class QTimer;
 class QGraphicsScene;
 class QGraphicsView;
 
-class MainWindow : public QMainWindow
-{
-    Q_OBJECT
+class MainWindow : public QMainWindow {
+  Q_OBJECT
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override;
-    void addZombie();
-    void check();
+  explicit MainWindow(QWidget *parent = nullptr);
+  ~MainWindow() override;
+  void addZombie();
+  void check();
+
 private:
 #if QT_VERSION < 0x060000
-    QSound *sound;
+  QSound *sound;
 #else
-    QSoundEffect *sound;
+  QMediaPlayer *sound;
 #endif
-    QTimer *timer;
-    QGraphicsScene *scene;
-    QGraphicsView *view;
+
+  QTimer *timer;
+  QGraphicsScene *scene;
+  QGraphicsView *view;
 };
 
-#endif // MAINWINDOW_H
+#endif        // MAINWINDOW_H

@@ -30,6 +30,11 @@ void Shop::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
   Q_UNUSED(option)
   Q_UNUSED(widget)
   painter->drawPixmap(QRect(-270, -45, 540, 90), QPixmap(":/images/Shop.png"));
+  // 调试使用
+  // painter->save();
+  // painter->setBrush(Qt::red);
+  // painter->drawRect(QRect(-270, -45, 540, 90));
+  // painter->restore();
   QFont font;
   font.setPointSizeF(15);
   painter->setFont(font);
@@ -48,10 +53,12 @@ void Shop::advance(int phase) {
 }
 
 void Shop::addPlant(QString s, QPointF pos) {
-  QList<QGraphicsItem *> items = scene()->items(pos);
-  foreach (QGraphicsItem *item, items)
+  const QList<QGraphicsItem *> items = scene()->items(pos);
+  // foreach (QGraphicsItem *item, items)
+  for (const QGraphicsItem *item : items) {
     if (item->type() == Plant::Type)
       return;
+  }
   sun -= Card::cost[Card::map[s]];
   Plant *plant = nullptr;
   switch (Card::map[s]) {
@@ -65,8 +72,9 @@ void Shop::addPlant(QString s, QPointF pos) {
   }
   plant->setPos(pos);
   scene()->addItem(plant);
-  QList<QGraphicsItem *> child = childItems();
-  foreach (QGraphicsItem *item, child) {
+  const QList<QGraphicsItem *> child = childItems();
+  // foreach (QGraphicsItem *item, child) {
+  for (QGraphicsItem *item : child) {
     Card *card = qgraphicsitem_cast<Card *>(item);
     if (card->text == s)
       card->counter = 0;

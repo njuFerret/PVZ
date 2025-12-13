@@ -6,8 +6,8 @@
 #include <QSound>
 typedef QSound Sound;
 #else
-#include <QSoundEffect>
-typedef QSoundEffect Sound;
+#include <QMediaPlayer>
+typedef QMediaPlayer Sound;
 #endif
 #include "other.h"
 
