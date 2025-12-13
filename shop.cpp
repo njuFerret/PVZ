@@ -72,6 +72,7 @@ void Shop::addPlant(QString s, QPointF pos) {
   }
   plant->setPos(pos);
   scene()->addItem(plant);
+
   const QList<QGraphicsItem *> child = childItems();
   // foreach (QGraphicsItem *item, child) {
   for (QGraphicsItem *item : child) {
